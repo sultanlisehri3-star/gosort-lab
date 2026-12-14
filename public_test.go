@@ -1,12 +1,6 @@
 // Public sample tests for the gosort-lite lab.
-//
 //   go test -race .                 run everything
 //   go test -race -run TestG5 .     run only the grade-5 tests
-//
-// Grading uses MORE tests than these (edge cases, other data, big inputs) and
-// replaces this file. Passing these is a good sign, not a guarantee: follow
-// the rules in the assignment, not just these tests.
-
 package main
 
 import (
@@ -25,8 +19,6 @@ import (
 	"testing"
 	"time"
 )
-
-// ---------- helpers ----------
 
 func randomInts(r *rand.Rand, n, lo, hi int) []int {
 	out := make([]int, n)
