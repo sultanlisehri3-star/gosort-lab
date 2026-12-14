@@ -1,5 +1,4 @@
 // Sehri Sultanli 251ADB093
-// Resources used: ChatGPT (implementation assistance; conversation link unavailable); Claude (lab walkthrough: https://claude.ai/share/ece49905-3021-45bd-9473-cb5380a74a42); A Tour of Go (https://go.dev/tour/); Concurrent Chunk Sorting in Go lab instructions, sections 3 and 6.
 // AI (Claude): prompt "explain to what do ineed to do in this lab work and also i have a zip file".
 // Link: https://claude.ai/share/ece49905-3021-45bd-9473-cb5380a74a42. Used to review the lab setup, requirements, and submission steps.
 
@@ -18,8 +17,6 @@ const (
 	StudentID      = "251ADB093"
 )
 
-// AI (ChatGPT), prompt: "bunlari et" (the pasted lab requirements). See the resource note above.
-// ChatGPT drafted the integer binary search to find the ceiling of the square root.
 func ChunkCount(n int) int {
 	if n <= 16 {
 		return 4
@@ -38,8 +35,6 @@ func ChunkCount(n int) int {
 	return low
 }
 
-// AI (ChatGPT), prompt: "bunlari et" (the pasted lab requirements). See the resource note above.
-// ChatGPT drafted the quotient-and-remainder split using the slice syntax from A Tour of Go.
 func SplitChunks(nums []int, k int) [][]int {
 	chunks := make([][]int, k)
 	size, extra := len(nums)/k, len(nums)%k
@@ -55,8 +50,6 @@ func SplitChunks(nums []int, k int) [][]int {
 	return chunks
 }
 
-// AI (ChatGPT), prompt: "bunlari et" (the pasted lab requirements). See the resource note above.
-// ChatGPT drafted the two-index merge described in section 3 of the lab instructions.
 func MergeTwo(a, b []int) []int {
 	result := make([]int, 0, len(a)+len(b))
 	i, j := 0, 0
@@ -73,8 +66,6 @@ func MergeTwo(a, b []int) []int {
 	return append(result, b[j:]...)
 }
 
-// AI (ChatGPT), prompt: "bunlari et" (the pasted lab requirements). See the resource note above.
-// ChatGPT drafted the pairwise merge rounds to avoid repeatedly merging all earlier chunks.
 func MergeAll(chunks [][]int) []int {
 	if len(chunks) == 0 {
 		return []int{}
@@ -96,8 +87,6 @@ func MergeAll(chunks [][]int) []int {
 	return chunks[0]
 }
 
-// AI (ChatGPT), prompt: "bunlari et" (the pasted lab requirements). See the resource note above.
-// ChatGPT drafted the goroutine loop using the WaitGroup pattern from section 6 of the lab.
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	var wg sync.WaitGroup
 	for _, chunk := range chunks {
@@ -110,8 +99,6 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 	wg.Wait()
 }
 
-// AI (ChatGPT), prompt: "bunlari et" (the pasted lab requirements). See the resource note above.
-// ChatGPT drafted the pipeline with the input copy recommended in section 6 of the lab.
 func ConcurrentSort(nums []int) []int {
 	working := append([]int(nil), nums...)
 	chunks := SplitChunks(working, ChunkCount(len(working)))
@@ -119,8 +106,6 @@ func ConcurrentSort(nums []int) []int {
 	return MergeAll(chunks)
 }
 
-// AI (ChatGPT), prompt: "bunlari et" (the pasted lab requirements). See the resource note above.
-// ChatGPT drafted the line parser using TrimSpace and Atoi from section 6 of the lab.
 func ParseNumbers(text string) ([]int, error) {
 	numbers := []int{}
 	for i, line := range strings.Split(text, "\n") {
